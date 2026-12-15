@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>魔戒首部曲：魔戒現身 | The Lord of the Rings: The Fellowship of the Ring (2001)</title>
+  <meta name="description" content="《魔戒首部曲：魔戒現身》(The Lord of the Rings: The Fellowship of the Ring, 2001) 沉浸式電影介紹網站。" />
+
+  <!-- Google Fonts: 古典襯線字體與高易讀性內文字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN (支援響應式與現代設計令牌) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0C0B',
+            forest: '#111916',
+            forestLight: '#182420',
+            bronze: '#C5A059',
+            champagne: '#E6D2A5',
+            parchment: '#F2EFE9',
+            sage: '#94A19B',
+          },
+          fontFamily: {
+            cinzel: ['"Cinzel"', '"Noto Serif TC"', 'serif'],
+            decorative: ['"Cinzel Decorative"', '"Cinzel"', 'serif'],
+            serifTC: ['"Noto Serif TC"', 'serif'],
+            sansTC: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* 全域基礎設定與自訂捲軸 */
+    :root {
+      --bg-obsidian: #0A0C0B;
+      --bg-forest: #111916;
+      --gold-bronze: #C5A059;
+      --gold-champagne: #E6D2A5;
+      --text-parchment: #F2EFE9;
+      --text-sage: #94A19B;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-parchment);
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* 自訂捲軸質感 */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0C0B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A332E;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C5A059;
+    }
+
+    /* 1. Text Animate 效果：電影標題逐字模糊淡入上浮 */
+    @keyframes textRevealUp {
+      0% {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(18px);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
+    }
+
+    .char-animate {
+      display: inline-block;
+      opacity: 0;
+      animation: textRevealUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 2. Shimmer Button 效果：至尊魔戒古銅金流光按鈕 */
+    .shimmer-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(17, 25, 22, 0.95) 0%, rgba(28, 39, 34, 0.95) 100%);
+      border: 1px solid rgba(197, 160, 89, 0.65);
+      box-shadow: 0 0 25px rgba(197, 160, 89, 0.18), inset 0 0 12px rgba(197, 160, 89, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .shimmer-btn:hover {
+      transform: translateY(-2px);
+      border-color: #E6D2A5;
+      box-shadow: 0 0 36px rgba(197, 160, 89, 0.4), inset 0 0 18px rgba(197, 160, 89, 0.25);
+    }
+
+    .shimmer-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 80%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(230, 210, 165, 0.12) 35%,
+        rgba(230, 210, 165, 0.45) 50%,
+        rgba(230, 210, 165, 0.12) 65%,
+        transparent 100%
+      );
+      transform: skewX(-22deg);
+      animation: shimmerSweep 3.4s infinite ease-in-out;
+    }
+
+    @keyframes shimmerSweep {
+      0% { left: -120%; }
+      45% { left: 160%; }
+      100% { left: 160%; }
+    }
+
+    /* 3. Blur Fade 進場動畫：配合 IntersectionObserver */
+    .blur-fade {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(22px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .blur-fade.is-visible {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    /* 4. Bento Grid 卡片質感與微光懸停 */
+    .bento-card {
+      background: linear-gradient(160deg, rgba(17, 25, 22, 0.92) 0%, rgba(12, 16, 14, 0.96) 100%);
+      border: 1px solid rgba(197, 160, 89, 0.22);
+      transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .bento-card:hover {
+      border-color: rgba(197, 160, 89, 0.6);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.75), 0 0 22px rgba(197, 160, 89, 0.12);
+    }
+
+    /* 古典首字放大 (Drop Cap) */
+    .drop-cap::first-letter {
+      float: left;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 3.4rem;
+      line-height: 0.95;
+      padding-right: 0.75rem;
+      padding-top: 0.15rem;
+      color: #C5A059;
+      font-weight: 700;
+      text-shadow: 0 0 18px rgba(197, 160, 89, 0.35);
+    }
+
+    /* 圖片載入失敗時的羊皮紙與古銅金紋章備援樣式 */
+    .fallback-crest {
+      background: radial-gradient(circle at center, #182420 0%, #0D1210 100%);
+      border: 1px solid rgba(197, 160, 89, 0.3);
+    }
+
+    /* 魔戒銘文背景慢速旋轉光環 */
+    @keyframes slowRotate {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    .ring-watermark {
+      animation: slowRotate 90s linear infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-bronze/30 selection:text-champagne">
+
+  <!-- =====================================================================
+       1. HEADER：頂部導覽列 (Fixed, 捲動毛玻璃漸變, 手機版漢堡選單)
+  ====================================================================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- 電影徽章 Logo -->
+      <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-9 h-9 rounded-full border border-bronze/70 flex items-center justify-center bg-forest/80 group-hover:border-champagne group-hover:shadow-[0_0_15px_rgba(197,160,89,0.4)] transition-all">
+          <!-- 至尊魔戒極簡雙環 SVG -->
+          <svg class="w-5 h-5 text-bronze group-hover:text-champagne transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <circle cx="12" cy="12" r="8.5" />
+            <circle cx="12" cy="12" r="6" stroke-dasharray="2 2" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-cinzel text-xs sm:text-sm tracking-[0.22em] text-champagne font-semibold uppercase">
+            The Lord of the Rings
+          </span>
+          <span class="font-serifTC text-xs text-sage tracking-widest">
+            魔戒首部曲：魔戒現身
+          </span>
+        </div>
+      </a>
+
+      <!-- 桌機版導覽連結 -->
+      <nav class="hidden md:flex items-center gap-8 text-sm tracking-wider">
+        <a href="#synopsis" class="nav-link text-parchment/80 hover:text-champagne transition-colors py-1">劇情序章</a>
+        <a href="#trailer" class="nav-link text-parchment/80 hover:text-champagne transition-colors py-1">官方預告</a>
+        <a href="#movie-info" class="nav-link text-parchment/80 hover:text-champagne transition-colors py-1">中土檔案</a>
+        <a href="#cast" class="nav-link text-parchment/80 hover:text-champagne transition-colors py-1">遠征隊群像</a>
+        <a href="#gallery" class="nav-link text-parchment/80 hover:text-champagne transition-colors py-1">經典劇照</a>
+      </nav>
+
+      <!-- 手機版漢堡選單按鈕 -->
+      <button id="mobile-menu-btn" type="button" aria-label="開啟導覽選單" aria-expanded="false"
+        class="md:hidden p-2 rounded-lg border border-bronze/30 text-champagne hover:bg-forestLight/70 transition-colors">
+        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 手機版下拉抽屜選單 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-obsidian/95 backdrop-blur-xl border-b border-bronze/30 px-6 py-5 space-y-4">
+      <a href="#synopsis" class="mobile-nav-link block font-serifTC text-base text-parchment hover:text-champagne py-1.5 border-b border-white/5">劇情序章 Synopsis</a>
+      <a href="#trailer" class="mobile-nav-link block font-serifTC text-base text-parchment hover:text-champagne py-1.5 border-b border-white/5">官方預告 Trailer</a>
+      <a href="#movie-info" class="mobile-nav-link block font-serifTC text-base text-parchment hover:text-champagne py-1.5 border-b border-white/5">中土檔案 Movie Info</a>
+      <a href="#cast" class="mobile-nav-link block font-serifTC text-base text-parchment hover:text-champagne py-1.5 border-b border-white/5">遠征隊群像 Cast</a>
+      <a href="#gallery" class="mobile-nav-link block font-serifTC text-base text-parchment hover:text-champagne py-1.5">經典劇照 Gallery</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         2. HERO：首屏主視覺 (Text Animate 標題 + Shimmer Button 觀看預告)
+    ====================================================================== -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+      <!-- 背景史詩山脈與中土暮光實景（具備載入失敗安全備援） -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Le_Ngauruhoe_et_le_Ruapehu_vus_du_sommet_du_Tongariro.jpg"
+          alt="紐西蘭東加里羅國家公園與瑙魯赫伊山（電影《魔戒》末日火山實際取景地）"
+          data-fallback-title="紐西蘭東加里羅國家公園・末日火山實景"
+          referrerpolicy="no-referrer"
+          class="safe-image w-full h-full object-cover object-center scale-105 opacity-55 transition-opacity duration-1000"
+        />
+        <!-- 多層次史詩漸層暗角遮罩 -->
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-obsidian/85"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_15%,#0A0C0B_92%)]"></div>
+      </div>
+
+      <!-- 主視覺核心文案 -->
+      <div class="relative z-10 max-w-5xl mx-auto px-6 text-center flex flex-col items-center">
+        <!-- 頂部年份與出品資訊 -->
+        <div class="blur-fade inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-bronze/35 bg-forest/70 backdrop-blur-sm mb-7">
+          <span class="w-1.5 h-1.5 rounded-full bg-bronze animate-pulse"></span>
+          <span class="font-cinzel text-xs sm:text-sm tracking-[0.28em] text-champagne uppercase">
+            2001 • New Line Cinema • Peter Jackson
+          </span>
+        </div>
+
+        <!-- 英文主標題 (Text Animate 逐字進場) -->
+        <h1 class="font-decorative text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-[0.08em] text-parchment drop-shadow-[0_6px_28px_rgba(0,0,0,0.9)] leading-tight">
+          <span id="hero-title-main" class="block">THE LORD OF THE RINGS</span>
+        </h1>
+
+        <!-- 副標題 -->
+        <p id="hero-subtitle" class="font-cinzel text-lg sm:text-2xl md:text-3xl tracking-[0.22em] text-bronze font-semibold mt-3 sm:mt-4 uppercase">
+          The Fellowship of the Ring
+        </p>
+
+        <!-- 中文電影名稱 -->
+        <p class="blur-fade font-serifTC text-xl sm:text-2xl tracking-[0.25em] text-parchment/95 mt-4 font-medium" style="transition-delay: 250ms;">
+          《魔戒首部曲：魔戒現身》
+        </p>
+
+        <!-- 古典分隔飾線 -->
+        <div class="blur-fade flex items-center justify-center gap-4 my-7 w-full max-w-md" style="transition-delay: 350ms;">
+          <div class="h-px flex-1 bg-gradient-to-r from-transparent to-bronze/70"></div>
+          <div class="w-2.5 h-2.5 rotate-45 border border-bronze bg-forest"></div>
+          <div class="h-px flex-1 bg-gradient-to-l from-transparent to-bronze/70"></div>
+        </div>
+
+        <!-- 經典宣傳標語 -->
+        <blockquote class="blur-fade font-cinzel italic text-base sm:text-xl text-champagne/90 tracking-wider max-w-2xl mb-10" style="transition-delay: 450ms;">
+          “One Ring to rule them all. One Ring to find them.”
+          <span class="block font-serifTC not-italic text-xs sm:text-sm text-sage mt-2 tracking-widest">
+            至尊魔戒，統御眾戒；至尊魔戒，尋獲眾戒。
+          </span>
+        </blockquote>
+
+        <!-- Shimmer Button：觀看預告片與探索按鈕 -->
+        <div class="blur-fade flex flex-col sm:flex-row items-center gap-4" style="transition-delay: 550ms;">
+          <a href="#trailer" class="shimmer-btn inline-flex items-center gap-3 px-8 py-4 rounded-full text-champagne font-serifTC font-medium tracking-[0.15em] text-base">
+            <svg class="w-5 h-5 text-bronze fill-bronze/30" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <span>觀看官方預告片</span>
+          </a>
+          <a href="#synopsis" class="px-7 py-3.5 rounded-full border border-white/15 hover:border-bronze/50 text-sage hover:text-parchment font-serifTC text-sm tracking-[0.15em] transition-all">
+            探索中土史詩
+          </a>
+        </div>
+      </div>
+
+      <!-- 底部捲動提示 -->
+      <a href="#synopsis" aria-label="向下捲動至劇情介紹" class="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-sage/70 hover:text-champagne transition-colors">
+        <span class="font-cinzel text-[10px] tracking-[0.3em] uppercase">Scroll</span>
+        <div class="w-px h-8 bg-gradient-to-b from-bronze/80 to-transparent"></div>
+      </a>
+    </section>
+
+    <!-- =====================================================================
+         3. SYNOPSIS：劇情介紹 (符合第一集實際劇情，148字古典排版)
+    ====================================================================== -->
+    <section id="synopsis" class="relative py-28 sm:py-36 px-6 bg-obsidian">
+      <div class="max-w-3xl mx-auto">
+        <!-- 區塊標題 -->
+        <div class="blur-fade text-center mb-12">
+          <span class="font-cinzel text-xs tracking-[0.3em] text-bronze uppercase block mb-2">Prologue • The Story</span>
+          <h2 class="font-serifTC text-3xl sm:text-4xl font-bold text-parchment tracking-[0.14em]">史詩序章：魔戒現身</h2>
+        </div>
+
+        <!-- 頂部古典菱形裝飾線 -->
+        <div class="blur-fade flex items-center justify-center gap-4 mb-10">
+          <div class="h-px flex-1 bg-gradient-to-r from-transparent via-bronze/40 to-bronze/80"></div>
+          <svg class="w-5 h-5 text-bronze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <polygon points="12 2 22 12 12 22 2 12 12 2" />
+            <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+          </svg>
+          <div class="h-px flex-1 bg-gradient-to-l from-transparent via-bronze/40 to-bronze/80"></div>
+        </div>
+
+        <!-- 劇情本文（嚴格符合首部曲故事線，首字放大） -->
+        <article class="blur-fade bg-forest/45 border border-bronze/20 rounded-2xl p-8 sm:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+          <p class="drop-cap font-serifTC text-lg sm:text-xl leading-[2.05] text-parchment/95 tracking-wide text-justify">
+            在古老的中土世界，黑暗魔君索倫鑄造了一枚足以奴役眾生的「至尊魔戒」。這枚魔戒意外落入夏爾哈比人佛羅多·巴金斯手中。為了阻止索倫重掌大權並毀滅世界，佛羅多在巫師甘道夫的指引下，於瑞文戴爾與人類、精靈、矮人及哈比人組成了九人「魔戒遠征隊」。他們必須穿越險惡的迷霧山脈、黑暗的摩瑞亞礦坑，並沿著安都因河向南前行，踏上前往末日火山摧毀魔戒的征途。這是一場考驗友情、勇氣與人性誘惑的史詩冒險。
+          </p>
+        </article>
+
+        <!-- 底部古典菱形裝飾線 -->
+        <div class="blur-fade flex items-center justify-center gap-4 mt-10">
+          <div class="h-px flex-1 bg-gradient-to-r from-transparent via-bronze/40 to-bronze/80"></div>
+          <div class="w-2 h-2 rotate-45 bg-bronze/80"></div>
+          <div class="h-px flex-1 bg-gradient-to-l from-transparent via-bronze/40 to-bronze/80"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. TRAILER：官方預告片 (標準 YouTube 嵌入 V75dMMIW2B4，無自動播放)
+    ====================================================================== -->
+    <section id="trailer" class="relative py-24 sm:py-32 px-6 bg-gradient-to-b from-obsidian via-forest/60 to-obsidian overflow-hidden">
+      <!-- 背景淡雅魔戒雙環裝飾 -->
+      <div class="pointer-events-none absolute top-1/2 left-1/2 w-[560px] h-[560px] sm:w-[760px] sm:h-[760px] rounded-full border border-bronze/10 ring-watermark">
+        <div class="w-full h-full rounded-full border border-dashed border-bronze/10 scale-90"></div>
+      </div>
+
+      <div class="relative z-10 max-w-5xl mx-auto">
+        <div class="blur-fade text-center mb-12">
+          <span class="font-cinzel text-xs tracking-[0.3em] text-bronze uppercase block mb-2">Official Theatrical Trailer</span>
+          <h2 class="font-serifTC text-3xl sm:text-4xl font-bold text-parchment tracking-[0.14em]">影音殿堂：官方預告片</h2>
+          <p class="font-sansTC text-sm text-sage mt-3">點擊下方播放器，重溫 2001 年重返中土世界的震撼序幕</p>
+        </div>
+
+        <!-- 古銅金雕花邊框 16:9 影片容器 -->
+        <div class="blur-fade relative p-2 sm:p-3 rounded-2xl bg-gradient-to-br from-bronze/40 via-forest to-bronze/25 shadow-[0_0_60px_rgba(197,160,89,0.16)]">
+          <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black">
+            <iframe
+              class="absolute inset-0 w-full h-full"
+              src="https://www.youtube-nocookie.com/embed/V75dMMIW2B4?rel=0"
+              title="The Lord of the Rings: The Fellowship of the Ring (2001) Official Trailer"
+              frameborder="0"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- 若處於本機 file:// 環境或瀏覽器阻擋嵌入，提供直接開啟 YouTube 備用按鈕 -->
+        <div class="blur-fade text-center mt-5">
+          <a
+            href="https://www.youtube.com/watch?v=V75dMMIW2B4"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-xs font-sansTC text-sage hover:text-champagne transition-colors underline underline-offset-4 decoration-bronze/50"
+          >
+            <span>若嵌入式播放器無法顯示（例如直接雙擊開啟本機 HTML 檔案），請點此在 YouTube 開啟官方預告片 ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. MOVIE INFO：電影資訊 (Bento Grid 網格 + 第 74 屆奧斯卡 13 項提名 / 4 項獲獎)
+    ====================================================================== -->
+    <section id="movie-info" class="py-24 sm:py-32 px-6 bg-obsidian">
+      <div class="max-w-6xl mx-auto">
+        <div class="blur-fade text-center mb-14">
+          <span class="font-cinzel text-xs tracking-[0.3em] text-bronze uppercase block mb-2">Chronicles & Honors</span>
+          <h2 class="font-serifTC text-3xl sm:text-4xl font-bold text-parchment tracking-[0.14em]">中土檔案與影史榮耀</h2>
+        </div>
+
+        <!-- Bento Grid 12 欄不對稱網格 -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
+
+          <!-- Bento 卡片 1（佔 6 欄）：導演與原著 -->
+          <div class="blur-fade bento-card md:col-span-6 rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 text-bronze mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span class="font-cinzel text-xs tracking-[0.25em] uppercase">Visionary Creators</span>
+              </div>
+              <h3 class="font-serifTC text-2xl font-bold text-parchment mb-4">史詩締造者</h3>
+              <div class="space-y-4 text-sm sm:text-base">
+                <div class="p-4 rounded-xl bg-obsidian/60 border border-white/5">
+                  <span class="text-xs text-bronze tracking-widest block mb-1">導演 / 共同編劇 DIRECTOR</span>
+                  <p class="font-serifTC text-lg text-parchment font-semibold">彼得·傑克森（Peter Jackson）</p>
+                  <p class="text-sage text-xs sm:text-sm mt-1">以實景微縮模型、突破性數位特效與交響樂敘事，將奇幻文學推向影史巔峰。</p>
+                </div>
+                <div class="p-4 rounded-xl bg-obsidian/60 border border-white/5">
+                  <span class="text-xs text-bronze tracking-widest block mb-1">原著作者 ORIGINAL NOVEL</span>
+                  <p class="font-serifTC text-lg text-parchment font-semibold">J.R.R. 托爾金（J.R.R. Tolkien）</p>
+                  <p class="text-sage text-xs sm:text-sm mt-1">改編自 1954 年出版之現代奇幻文學奠基巨著《魔戒》第一部《魔戒現身》。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento 卡片 2（佔 6 欄）：第 74 屆奧斯卡金像獎（明確區分 13 項提名與 4 項獲獎） -->
+          <div class="blur-fade bento-card md:col-span-6 rounded-2xl p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden" style="transition-delay: 100ms;">
+            <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-bronze/10 blur-2xl pointer-events-none"></div>
+            <div>
+              <div class="flex items-center gap-3 text-bronze mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+                <span class="font-cinzel text-xs tracking-[0.25em] uppercase">74th Academy Awards</span>
+              </div>
+              <h3 class="font-serifTC text-2xl font-bold text-parchment mb-2">第 74 屆奧斯卡金像獎</h3>
+              <p class="text-sage text-sm mb-5">成為當屆入圍最多獎項的電影作品，寫下奇幻類型電影的里程碑。</p>
+
+              <!-- 數據亮點：13 項提名 vs 4 項獲獎 -->
+              <div class="grid grid-cols-2 gap-4 mb-5">
+                <div class="p-4 rounded-xl bg-obsidian/70 border border-bronze/25 text-center">
+                  <span class="font-cinzel text-3xl sm:text-4xl font-bold text-parchment">13</span>
+                  <span class="block font-serifTC text-xs sm:text-sm text-sage mt-1">項奧斯卡提名</span>
+                </div>
+                <div class="p-4 rounded-xl bg-bronze/15 border border-bronze/50 text-center">
+                  <span class="font-cinzel text-3xl sm:text-4xl font-bold text-champagne">4</span>
+                  <span class="block font-serifTC text-xs sm:text-sm text-champagne mt-1">項奧斯卡獲獎</span>
+                </div>
+              </div>
+
+              <div class="text-xs sm:text-sm text-parchment/90 bg-obsidian/50 rounded-xl p-4 border border-white/5 space-y-1.5">
+                <p class="text-champagne font-medium">● 榮獲 4 項大獎：</p>
+                <p class="text-sage pl-3">最佳攝影（Andrew Lesnie）、最佳視覺效果、最佳化妝、最佳原創配樂（Howard Shore）。</p>
+                <p class="text-parchment/80 font-medium pt-1">● 另獲 9 項重要提名：</p>
+                <p class="text-sage pl-3">包含最佳影片、最佳導演、最佳男配角（伊恩·麥克連）、最佳改編劇本等。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento 卡片 3（佔 4 欄）：上映日期與片長 -->
+          <div class="blur-fade bento-card md:col-span-4 rounded-2xl p-6 sm:p-7" style="transition-delay: 150ms;">
+            <div class="flex items-center gap-2.5 text-bronze mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span class="font-cinzel text-xs tracking-[0.22em] uppercase">Release & Runtime</span>
+            </div>
+            <h4 class="font-serifTC text-lg font-semibold text-parchment mb-3">上映資訊與片長</h4>
+            <ul class="space-y-2.5 text-sm">
+              <li class="flex justify-between border-b border-white/5 pb-2">
+                <span class="text-sage">全球首映</span>
+                <span class="text-parchment font-medium">2001 年 12 月 19 日</span>
+              </li>
+              <li class="flex justify-between border-b border-white/5 pb-2">
+                <span class="text-sage">戲院版片長</span>
+                <span class="text-champagne font-medium">178 分鐘（2 小時 58 分）</span>
+              </li>
+              <li class="flex justify-between">
+                <span class="text-sage">導演加長版</span>
+                <span class="text-parchment/90">208 分鐘</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Bento 卡片 4（佔 4 欄）：電影類型與配樂 -->
+          <div class="blur-fade bento-card md:col-span-4 rounded-2xl p-6 sm:p-7" style="transition-delay: 200ms;">
+            <div class="flex items-center gap-2.5 text-bronze mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+              </svg>
+              <span class="font-cinzel text-xs tracking-[0.22em] uppercase">Genre & Score</span>
+            </div>
+            <h4 class="font-serifTC text-lg font-semibold text-parchment mb-3">類型與史詩配樂</h4>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full text-xs bg-forestLight border border-bronze/30 text-champagne">史詩奇幻</span>
+              <span class="px-3 py-1 rounded-full text-xs bg-forestLight border border-bronze/30 text-champagne">冒險</span>
+              <span class="px-3 py-1 rounded-full text-xs bg-forestLight border border-bronze/30 text-champagne">動作劇情</span>
+            </div>
+            <p class="text-xs sm:text-sm text-sage leading-relaxed">
+              由加拿大作曲家<strong class="text-parchment font-medium">霍華·蕭（Howard Shore）</strong>操刀配樂，為夏爾、魔戒與遠征隊譜寫出極具辨識度的主題旋律。
+            </p>
+          </div>
+
+          <!-- Bento 卡片 5（佔 4 欄）：實景拍攝地 -->
+          <div class="blur-fade bento-card md:col-span-4 rounded-2xl p-6 sm:p-7" style="transition-delay: 250ms;">
+            <div class="flex items-center gap-2.5 text-bronze mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span class="font-cinzel text-xs tracking-[0.22em] uppercase">Filming Locations</span>
+            </div>
+            <h4 class="font-serifTC text-lg font-semibold text-parchment mb-3">紐西蘭實景拍攝</h4>
+            <p class="text-xs sm:text-sm text-sage leading-relaxed">
+              全片於<strong class="text-parchment font-medium">紐西蘭北島與南島</strong>超過 150 處天然地景取景，包含懷卡托瑪塔瑪塔（哈比屯）與湯加里羅國家公園（末日火山）。
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. CAST：主要演員與遠征隊群像 (4 位核心角色 + 互動 Hover 卡片)
+    ====================================================================== -->
+    <section id="cast" class="py-24 sm:py-32 px-6 bg-gradient-to-b from-obsidian via-forest/45 to-obsidian">
+      <div class="max-w-7xl mx-auto">
+        <div class="blur-fade text-center mb-14">
+          <span class="font-cinzel text-xs tracking-[0.3em] text-bronze uppercase block mb-2">The Fellowship</span>
+          <h2 class="font-serifTC text-3xl sm:text-4xl font-bold text-parchment tracking-[0.14em]">遠征隊群像：主要演員</h2>
+          <p class="font-sansTC text-sm text-sage mt-3">將游標移至或點擊角色卡片，檢視角色使命與背景簡介</p>
+        </div>
+
+        <!-- 4 欄響應式角色網格 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+
+          <!-- 角色 1：佛羅多·巴金斯 -->
+          <article tabindex="0" class="blur-fade group relative aspect-[3/4] rounded-2xl overflow-hidden border border-bronze/25 hover:border-bronze/80 focus:border-bronze/80 bg-forest shadow-2xl transition-all duration-500">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Elijah_Wood_FF_2014.jpg"
+              alt="伊利亞·伍德（Elijah Wood）飾演 佛羅多·巴金斯"
+              data-fallback-title="佛羅多·巴金斯 (Elijah Wood)"
+              referrerpolicy="no-referrer"
+              class="safe-image w-full h-full object-cover object-top group-hover:scale-105 group-focus:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+            <div class="absolute inset-x-0 bottom-0 p-6 flex flex-col justify-end transition-transform duration-500">
+              <span class="font-cinzel text-[11px] tracking-[0.22em] text-bronze uppercase">The Ring-Bearer</span>
+              <h3 class="font-serifTC text-xl font-bold text-parchment mt-1">佛羅多·巴金斯</h3>
+              <p class="font-cinzel text-xs text-champagne/90 tracking-wider">Elijah Wood 伊利亞·伍德</p>
+              <div class="max-h-0 opacity-0 group-hover:max-h-40 group-hover:opacity-100 group-focus:max-h-40 group-focus:opacity-100 overflow-hidden transition-all duration-500 ease-out">
+                <p class="font-sansTC text-xs text-parchment/90 leading-relaxed pt-3 mt-3 border-t border-bronze/30">
+                  來自夏爾袋底洞的哈比人，從叔叔比爾博手中繼承至尊魔戒。儘管身形渺小，卻毅然扛起前往末日火山摧毀魔戒的重任。
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 角色 2：灰袍甘道夫 -->
+          <article tabindex="0" class="blur-fade group relative aspect-[3/4] rounded-2xl overflow-hidden border border-bronze/25 hover:border-bronze/80 focus:border-bronze/80 bg-forest shadow-2xl transition-all duration-500" style="transition-delay: 100ms;">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/SDCC13_-_Ian_McKellen.jpg"
+              alt="伊恩·麥克連（Ian McKellen）飾演 灰袍甘道夫"
+              data-fallback-title="灰袍甘道夫 (Ian McKellen)"
+              referrerpolicy="no-referrer"
+              class="safe-image w-full h-full object-cover object-top group-hover:scale-105 group-focus:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+            <div class="absolute inset-x-0 bottom-0 p-6 flex flex-col justify-end transition-transform duration-500">
+              <span class="font-cinzel text-[11px] tracking-[0.22em] text-bronze uppercase">Gandalf the Grey</span>
+              <h3 class="font-serifTC text-xl font-bold text-parchment mt-1">灰袍甘道夫</h3>
+              <p class="font-cinzel text-xs text-champagne/90 tracking-wider">Ian McKellen 伊恩·麥克連</p>
+              <div class="max-h-0 opacity-0 group-hover:max-h-40 group-hover:opacity-100 group-focus:max-h-40 group-focus:opacity-100 overflow-hidden transition-all duration-500 ease-out">
+                <p class="font-sansTC text-xs text-parchment/90 leading-relaxed pt-3 mt-3 border-t border-bronze/30">
+                  遊歷中土世界的智者巫師，也是遠征隊的精神領袖。在摩瑞亞礦坑的凱薩督姆之橋上，為掩護眾人獨自迎戰遠古炎魔。
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 角色 3：亞拉岡 -->
+          <article tabindex="0" class="blur-fade group relative aspect-[3/4] rounded-2xl overflow-hidden border border-bronze/25 hover:border-bronze/80 focus:border-bronze/80 bg-forest shadow-2xl transition-all duration-500" style="transition-delay: 200ms;">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Viggo_Mortensen_B_(2020).jpg"
+              alt="維果·莫天森（Viggo Mortensen）飾演 亞拉岡"
+              data-fallback-title="亞拉岡 (Viggo Mortensen)"
+              referrerpolicy="no-referrer"
+              class="safe-image w-full h-full object-cover object-top group-hover:scale-105 group-focus:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+            <div class="absolute inset-x-0 bottom-0 p-6 flex flex-col justify-end transition-transform duration-500">
+              <span class="font-cinzel text-[11px] tracking-[0.22em] text-bronze uppercase">Strider • Heir of Isildur</span>
+              <h3 class="font-serifTC text-xl font-bold text-parchment mt-1">亞拉岡</h3>
+              <p class="font-cinzel text-xs text-champagne/90 tracking-wider">Viggo Mortensen 維果·莫天森</p>
+              <div class="max-h-0 opacity-0 group-hover:max-h-40 group-hover:opacity-100 group-focus:max-h-40 group-focus:opacity-100 overflow-hidden transition-all duration-500 ease-out">
+                <p class="font-sansTC text-xs text-parchment/90 leading-relaxed pt-3 mt-3 border-t border-bronze/30">
+                  人稱「神行客」的北方遊俠，實為剛鐸王位的合法繼承人。在甘道夫墜落深淵後，肩負起引領遠征隊前行的重責。
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 角色 4：勒苟拉斯 -->
+          <article tabindex="0" class="blur-fade group relative aspect-[3/4] rounded-2xl overflow-hidden border border-bronze/25 hover:border-bronze/80 focus:border-bronze/80 bg-forest shadow-2xl transition-all duration-500" style="transition-delay: 300ms;">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Orlando_Bloom-9047.jpg"
+              alt="奧蘭多·布魯（Orlando Bloom）飾演 勒苟拉斯"
+              data-fallback-title="勒苟拉斯 (Orlando Bloom)"
+              referrerpolicy="no-referrer"
+              class="safe-image w-full h-full object-cover object-top group-hover:scale-105 group-focus:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+            <div class="absolute inset-x-0 bottom-0 p-6 flex flex-col justify-end transition-transform duration-500">
+              <span class="font-cinzel text-[11px] tracking-[0.22em] text-bronze uppercase">Prince of Mirkwood</span>
+              <h3 class="font-serifTC text-xl font-bold text-parchment mt-1">勒苟拉斯</h3>
+              <p class="font-cinzel text-xs text-champagne/90 tracking-wider">Orlando Bloom 奧蘭多·布魯</p>
+              <div class="max-h-0 opacity-0 group-hover:max-h-40 group-hover:opacity-100 group-focus:max-h-40 group-focus:opacity-100 overflow-hidden transition-all duration-500 ease-out">
+                <p class="font-sansTC text-xs text-parchment/90 leading-relaxed pt-3 mt-3 border-t border-bronze/30">
+                  幽暗密林的精靈王子，代表精靈族加入魔戒遠征隊。擁有超凡視力、輕盈身手與百發百中的精湛箭術。
+                </p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. GALLERY：經典劇照與實景畫廊 (6 張真實照片 + Blur Fade + 點擊放大 Lightbox)
+    ====================================================================== -->
+    <section id="gallery" class="py-24 sm:py-32 px-6 bg-obsidian">
+      <div class="max-w-7xl mx-auto">
+        <div class="blur-fade text-center mb-14">
+          <span class="font-cinzel text-xs tracking-[0.3em] text-bronze uppercase block mb-2">Middle-earth Gallery</span>
+          <h2 class="font-serifTC text-3xl sm:text-4xl font-bold text-parchment tracking-[0.14em]">中土掠影：場景與劇照</h2>
+          <p class="font-sansTC text-sm text-sage mt-3">點擊任一影像可開啟全螢幕燈箱檢視細節與拍攝場景來源</p>
+        </div>
+
+        <!-- 6 張劇照與電影實景網格 -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- 由 JavaScript 動態渲染 6 張經過驗證的場景圖片，確保燈箱索引同步 -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       8. FOOTER：頁尾資訊 (非官方粉絲致敬聲明、資料與圖片來源、回到頂部)
+  ====================================================================== -->
+  <footer class="relative bg-forest/70 border-t border-bronze/30 pt-16 pb-12 px-6">
+    <div class="max-w-4xl mx-auto text-center space-y-6">
+      <!-- 徽章與標題 -->
+      <div class="flex flex-col items-center gap-2">
+        <span class="font-decorative text-lg sm:text-xl tracking-[0.2em] text-champagne">
+          THE LORD OF THE RINGS
+        </span>
+        <span class="font-serifTC text-sm text-bronze tracking-widest">
+          《魔戒首部曲：魔戒現身》 • The Fellowship of the Ring (2001)
+        </span>
+      </div>
+
+      <!-- 非官方粉絲製作聲明 -->
+      <div class="p-4 sm:p-5 rounded-xl bg-obsidian/75 border border-bronze/25 text-xs sm:text-sm text-parchment/85 leading-relaxed">
+        <strong class="text-champagne block mb-1">【非官方粉絲致敬網站聲明 / Unofficial Fan Tribute】</strong>
+        本網站為《魔戒首部曲：魔戒現身》之非官方粉絲致敬與網頁設計作品，僅供學術課程作業與個人作品集展示用途，與 New Line Cinema、WingNut Films、Middle-earth Enterprises 及相關版權方無任何官方隸屬或商業合作關係。
+      </div>
+
+      <!-- 資料來源與圖片來源標註 -->
+      <div class="text-xs text-sage space-y-1.5 leading-relaxed">
+        <p>電影版權歸屬：© 2001 New Line Productions, Inc. All Rights Reserved. 原著小說版權歸屬 J.R.R. Tolkien 遺產委員會。</p>
+        <p>電影資料與奧斯卡獎項紀錄來源：Academy of Motion Picture Arts and Sciences (Oscars.org)、IMDb 與 Wikipedia。</p>
+        <p>影像與攝影素材來源：Wikimedia Commons 公開授權（CC BY / CC BY-SA）演員真實攝影與《魔戒》紐西蘭電影取景地實拍檔案；官方預告片透過 YouTube 官方頻道標準嵌入播放。</p>
+      </div>
+
+      <!-- 回到頂部按鈕 -->
+      <div class="pt-4">
+        <a href="#hero" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-bronze/40 text-xs font-cinzel tracking-[0.2em] text-champagne hover:bg-bronze/15 hover:border-champagne transition-all uppercase">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+          </svg>
+          <span>Back to Top 回到頂部</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       LIGHTBOX MODAL：Gallery 全螢幕燈箱檢視器 (支援點擊放大、左右切換、ESC 關閉)
+  ====================================================================== -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title"
+    class="fixed inset-0 z-50 hidden bg-obsidian/95 backdrop-blur-xl flex items-center justify-center p-4 sm:p-8">
+
+    <!-- 關閉按鈕 -->
+    <button id="lightbox-close" type="button" aria-label="關閉燈箱"
+      class="absolute top-5 right-5 z-20 w-11 h-11 rounded-full bg-forest/90 border border-bronze/40 text-champagne hover:bg-bronze hover:text-obsidian flex items-center justify-center transition-colors">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <!-- 上一張按鈕 -->
+    <button id="lightbox-prev" type="button" aria-label="上一張劇照"
+      class="absolute left-3 sm:left-8 z-20 w-11 h-11 rounded-full bg-forest/90 border border-bronze/40 text-champagne hover:bg-bronze hover:text-obsidian flex items-center justify-center transition-colors">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <!-- 下一張按鈕 -->
+    <button id="lightbox-next" type="button" aria-label="下一張劇照"
+      class="absolute right-3 sm:right-8 z-20 w-11 h-11 rounded-full bg-forest/90 border border-bronze/40 text-champagne hover:bg-bronze hover:text-obsidian flex items-center justify-center transition-colors">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+
+    <!-- 燈箱內容容器 -->
+    <div class="max-w-5xl w-full flex flex-col items-center">
+      <div class="relative w-full max-h-[72vh] flex items-center justify-center overflow-hidden rounded-xl border border-bronze/40 bg-black shadow-[0_0_50px_rgba(0,0,0,0.9)]">
+        <img id="lightbox-img" src="" alt="" class="max-h-[72vh] w-auto object-contain" />
+      </div>
+      <div class="mt-5 text-center max-w-2xl px-4">
+        <span id="lightbox-counter" class="font-cinzel text-xs tracking-[0.25em] text-bronze uppercase">1 / 6</span>
+        <h3 id="lightbox-title" class="font-serifTC text-xl sm:text-2xl font-bold text-parchment mt-1"></h3>
+        <p id="lightbox-desc" class="font-sansTC text-xs sm:text-sm text-sage mt-2 leading-relaxed"></p>
+        <p id="lightbox-source" class="font-sansTC text-[11px] text-bronze/80 mt-1.5"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT：互動邏輯、動畫進場、劇照資料庫、燈箱與圖片備援機制
+  ====================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* -------------------------------------------------------------------
+         1. Text Animate 效果：將 Hero 主標題與副標題拆解為逐字動畫元素
+      ------------------------------------------------------------------- */
+      function applyTextAnimate(elementId, baseDelay = 0, stepDelay = 0.035) {
+        const el = document.getElementById(elementId);
+        if (!el) return;
+        const text = el.textContent.trim();
+        el.innerHTML = '';
+        [...text].forEach((char, idx) => {
+          const span = document.createElement('span');
+          span.textContent = char === ' ' ? '\u00A0' : char;
+          span.className = 'char-animate';
+          span.style.animationDelay = `${baseDelay + idx * stepDelay}s`;
+          el.appendChild(span);
+        });
+      }
+      applyTextAnimate('hero-title-main', 0.1, 0.032);
+      applyTextAnimate('hero-subtitle', 0.55, 0.025);
+
+      /* -------------------------------------------------------------------
+         2. 導覽列捲動毛玻璃效果與手機版漢堡選單控制
+      ------------------------------------------------------------------- */
+      const navbar = document.getElementById('navbar');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 45) {
+          navbar.classList.add('bg-obsidian/85', 'backdrop-blur-md', 'border-bronze/30', 'shadow-lg');
+          navbar.classList.remove('border-transparent');
+        } else {
+          navbar.classList.remove('bg-obsidian/85', 'backdrop-blur-md', 'border-bronze/30', 'shadow-lg');
+          navbar.classList.add('border-transparent');
+        }
+      });
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        menuIconOpen.classList.toggle('hidden');
+        menuIconClose.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuIconOpen.classList.remove('hidden');
+          menuIconClose.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         3. 圖片載入失敗安全備援機制 (SafeImage Fallback)
+            若任何外部圖片因網路原因無法載入，自動替換為古銅金中土紋章卡片
+      ------------------------------------------------------------------- */
+      function attachImageFallback(imgElement) {
+        function replaceWithFallback() {
+          const title = imgElement.getAttribute('data-fallback-title') || imgElement.alt || '中土世界影像檔案';
+          const fallbackDiv = document.createElement('div');
+          fallbackDiv.className = 'fallback-crest w-full h-full flex flex-col items-center justify-center p-6 text-center select-none';
+          fallbackDiv.innerHTML = `
+            <svg class="w-12 h-12 text-bronze/75 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="6.5" stroke-dasharray="2 2" />
+              <path d="M12 7v10M7 12h10" stroke-opacity="0.5" />
+            </svg>
+            <span class="font-cinzel text-[10px] tracking-[0.25em] text-bronze uppercase mb-1">Middle-earth Archive</span>
+            <p class="font-serifTC text-sm text-parchment/90 font-medium">${title}</p>
+          `;
+          if (imgElement.parentNode) {
+            imgElement.parentNode.replaceChild(fallbackDiv, imgElement);
+          }
+        }
+
+        // 若在腳本綁定前圖片已經載入失敗，立即替換
+        if (imgElement.complete && imgElement.naturalWidth === 0) {
+          replaceWithFallback();
+          return;
+        }
+
+        imgElement.addEventListener('error', function handleImgError() {
+          imgElement.removeEventListener('error', handleImgError);
+          replaceWithFallback();
+        });
+      }
+
+      document.querySelectorAll('img.safe-image').forEach(attachImageFallback);
+
+      /* -------------------------------------------------------------------
+         4. Gallery 劇照與《魔戒》紐西蘭電影取景地實拍資料 (Wikimedia Commons 真實檔案)
+      ------------------------------------------------------------------- */
+      const galleryItems = [
+        {
+          src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bag_End,_Bilbo_Baggins_House,_Hobbiton_Movie_Set,_Matamata,_New_Zealand_2016_(50797291896).jpg',
+          title: '夏爾・袋底洞（Bag End, Hobbiton Movie Set）',
+          desc: '位於紐西蘭瑪塔瑪塔的《魔戒》官方電影實景片場，比爾博與佛羅多·巴金斯的哈比人洞穴居所，也是至尊魔戒傳承與冒險啟程之地。',
+          source: '圖片來源：Wikimedia Commons — Bag End, Hobbiton Movie Set, Matamata, New Zealand (CC BY 2.0)'
+        },
+        {
+          src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Original_Hobbit_Hole,_Hobbiton_New_Zealand.jpg',
+          title: '哈比屯村落（Hobbiton Village, The Shire）',
+          desc: '《魔戒》三部曲拍攝保留的原始哈比人洞穴外景地，綠意盎然的丘陵與圓形木門重現了中土夏爾的寧靜田園風光。',
+          source: '圖片來源：Wikimedia Commons — Original Hobbit Hole, Hobbiton New Zealand (CC BY-SA 2.0)'
+        },
+        {
+          src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hutt_River,_Kaitoke_Regional_Park,_Rivendell.jpg',
+          title: '瑞文戴爾幽谷・赫特河（Rivendell, Kaitoke Regional Park）',
+          desc: '紐西蘭威靈頓凱托克區域公園（Kaitoke Regional Park）的原始雨林與清澈河谷，即為《魔戒首部曲》中精靈聖地「瑞文戴爾」的實際取景地。',
+          source: '圖片來源：Wikimedia Commons — Hutt River, Kaitoke Regional Park, Rivendell (CC BY-SA 4.0)'
+        },
+        {
+          src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rivendell_(2).jpg',
+          title: '精靈領地林徑（The Way into Rivendell）',
+          desc: '凱托克區域公園內《魔戒》瑞文戴爾外景拍攝步道，高聳的蕨類與古樹營造出精靈王國幽靜而神聖的氛圍。',
+          source: '圖片來源：Wikimedia Commons — Rivendell (2), Kaitoke Regional Park, New Zealand (CC BY-SA 4.0)'
+        },
+        {
+          src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Le_Ngauruhoe_et_le_Ruapehu_vus_du_sommet_du_Tongariro.jpg',
+          title: '末日火山實景（Mount Ngauruhoe / Mount Doom）',
+          desc: '紐西蘭北島東加里羅國家公園內的瑙魯赫伊山（Mount Ngauruhoe），在《魔戒》電影中作為魔多「末日火山」的實際取景地。',
+          source: '圖片來源：Wikimedia Commons — Le Ngauruhoe et le Ruapehu vus du sommet du Tongariro (CC BY-SA 3.0)'
+        },
+        {
+          src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Milford_track_bush_scene.jpg',
+          title: '峽灣古林與法貢邊境（Fiordland National Park, New Zealand）',
+          desc: '紐西蘭南島峽灣國家公園（Fiordland）的原始森林景觀，劇組在此拍攝遠征隊穿越中土荒野與古林的壯闊畫面。',
+          source: '圖片來源：Wikimedia Commons — Milford Track, Fiordland, South Island, New Zealand (Public Domain)'
+        }
+      ];
+
+      const galleryGrid = document.getElementById('gallery-grid');
+      galleryItems.forEach((item, index) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'blur-fade group relative aspect-[16/10] rounded-2xl overflow-hidden border border-bronze/25 hover:border-bronze/80 bg-forest text-left focus:outline-none focus:ring-2 focus:ring-bronze shadow-xl transition-all duration-500';
+        card.style.transitionDelay = `${(index % 3) * 100}ms`;
+        card.setAttribute('aria-label', `點擊放大檢視：${item.title}`);
+
+        card.innerHTML = `
+          <img
+            src="${item.src}"
+            alt="${item.title}"
+            data-fallback-title="${item.title}"
+            referrerpolicy="no-referrer"
+            class="safe-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/25 to-transparent opacity-85 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-obsidian/70 border border-bronze/40 text-champagne flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
+            </svg>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 p-5">
+            <span class="font-cinzel text-[10px] tracking-[0.22em] text-bronze uppercase block">Scene 0${index + 1}</span>
+            <h3 class="font-serifTC text-base sm:text-lg font-semibold text-parchment group-hover:text-champagne transition-colors mt-0.5">
+              ${item.title}
+            </h3>
+          </div>
+        `;
+
+        const img = card.querySelector('img');
+        if (img) attachImageFallback(img);
+
+        card.addEventListener('click', () => openLightbox(index));
+        galleryGrid.appendChild(card);
+      });
+
+      /* -------------------------------------------------------------------
+         5. Blur Fade 捲動進場偵測 (IntersectionObserver)
+      ------------------------------------------------------------------- */
+      const blurFadeElements = document.querySelectorAll('.blur-fade');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      blurFadeElements.forEach(el => observer.observe(el));
+
+      /* -------------------------------------------------------------------
+         6. Lightbox 燈箱控制邏輯 (開啟、關閉、上下張、鍵盤支援)
+      ------------------------------------------------------------------- */
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxDesc = document.getElementById('lightbox-desc');
+      const lightboxSource = document.getElementById('lightbox-source');
+      const lightboxCounter = document.getElementById('lightbox-counter');
+      const btnClose = document.getElementById('lightbox-close');
+      const btnPrev = document.getElementById('lightbox-prev');
+      const btnNext = document.getElementById('lightbox-next');
+
+      let currentIndex = 0;
+
+      function updateLightboxContent(index) {
+        const item = galleryItems[index];
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.title;
+        lightboxTitle.textContent = item.title;
+        lightboxDesc.textContent = item.desc;
+        lightboxSource.textContent = item.source;
+        lightboxCounter.textContent = `0${index + 1} / 0${galleryItems.length}`;
+      }
+
+      function openLightbox(index) {
+        currentIndex = index;
+        updateLightboxContent(currentIndex);
+        lightbox.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      function showPrev() {
+        currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+        updateLightboxContent(currentIndex);
+      }
+
+      function showNext() {
+        currentIndex = (currentIndex + 1) % galleryItems.length;
+        updateLightboxContent(currentIndex);
+      }
+
+      btnClose.addEventListener('click', closeLightbox);
+      btnPrev.addEventListener('click', showPrev);
+      btnNext.addEventListener('click', showNext);
+
+      // 點擊背景遮罩關閉
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      // 鍵盤左右鍵與 ESC 控制
+      document.addEventListener('keydown', (e) => {
+        if (lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showPrev();
+        if (e.key === 'ArrowRight') showNext();
+      });
+    });
+  </script>
+</body>
+</html>
